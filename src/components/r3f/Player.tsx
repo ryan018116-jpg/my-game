@@ -21,6 +21,9 @@ import {
   useControllerStore,
 } from 'vibe-starter-3d';
 import { usePlayerActionStore } from '../../stores/playerActionStore';
+import { useProjectileStore } from '../../stores/projectileStore';
+import { useThree } from '@react-three/fiber';
+import * as THREE from 'three';
 
 const targetHeight = 1.6;
 
@@ -143,6 +146,9 @@ const Player = ({ position }: PlayerProps) => {
   const { registerConnectedPlayer, unregisterConnectedPlayer } = useMultiPlayerStore();
   const { setPosition: setLocalPlayerPosition } = useLocalPlayerStore();
   const { getPlayerAction } = usePlayerActionStore();
+  const addProjectile = useProjectileStore(state => state.addProjectile);
+  const { camera } = useThree();
+  const lastShootTimeRef = useRef(0);
 
   // Use the new useCharacterAnimation hook
   const { animationState, setAnimation, getAnimation } = useCharacterAnimation<CharacterState>(CharacterState.IDLE);
@@ -276,6 +282,32 @@ const Player = ({ position }: PlayerProps) => {
     }
 
     // Handle action states (punch, kick, etc.) - highest priority
+    if (getPlayerAction('shoot') && canInterrupt(currentState)) {
+      // Shooting logic
+      const now = Date.now();
+      if (now - lastShootTimeRef.current > 200) { // 200ms cooldown
+        lastShootTimeRef.current = now;
+        
+        // Calculate spawn position (slightly in front of player/camera)
+        if (rigidBodyPlayerRef.current) {
+           const playerPos = rigidBodyPlayerRef.current.translation();
+           // Direction is based on camera for TPS aiming
+           const direction = new THREE.Vector3();
+           camera.getWorldDirection(direction);
+           
+           // Spawn projectile slightly in front and up
+           const spawnPos = new THREE.Vector3(playerPos.x, playerPos.y + 1.4, playerPos.z).add(direction.clone().multiplyScalar(1.0));
+           
+           addProjectile(spawnPos, direction);
+           
+           // Optional: trigger attack animation if not moving
+           if (currentState === CharacterState.IDLE || currentState === CharacterState.IDLE_01) {
+             setAnimation(CharacterState.PUNCH); // Placeholder for shoot anim
+           }
+        }
+      }
+    }
+
     if (getPlayerAction('punch') && canInterrupt(currentState)) {
       setAnimation(CharacterState.PUNCH);
       lockControls();

@@ -6,7 +6,8 @@ import { useGameStore } from '../../stores/gameStore';
 import { Environment } from '@react-three/drei';
 import MapPhysicsReadyChecker from '../r3f/MapPhysicsReadyChecker';
 import Player from './Player';
-import Floor from './Floor';
+import Map from './Map';
+import ProjectileManager from './ProjectileManager';
 
 /**
  * Game Scene Canvas Component
@@ -39,7 +40,8 @@ const GameSceneCanvas = () => {
             <ambientLight intensity={0.7} />
             <FollowLight />
             <Player />
-            <Floor />
+            <Map />
+            <ProjectileManager />
           </Suspense>
         </Physics>
       </Canvas>

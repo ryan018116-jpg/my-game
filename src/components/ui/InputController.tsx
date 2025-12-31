@@ -25,10 +25,12 @@ const CONTROL_KEY_MAPPING: KeyMapping = {
  * Player action key mapping
  */
 const ACTION_KEY_MAPPING: KeyMapping = {
-  punch: ['KeyF', 'Mouse0'],
+  shoot: ['Mouse0'],
+  aim: ['Mouse1'],
+  punch: ['KeyF'],
   kick: ['KeyG', 'Mouse2'],
   meleeAttack: ['KeyQ', 'KeyC'],
-  cast: ['KeyE', 'Mouse1'],
+  cast: ['KeyE'],
 };
 
 // Movement speed constants
@@ -346,7 +348,7 @@ export const InputController: React.FC<InputControllerProps> = ({ disabled = fal
       event.stopPropagation();
       setIsAttackPressed(true);
       // NOTE: change to other action if needed
-      setPlayerAction('punch', true);
+      setPlayerAction('shoot', true);
     },
     [disabled, setPlayerAction],
   );
@@ -358,7 +360,7 @@ export const InputController: React.FC<InputControllerProps> = ({ disabled = fal
       event.stopPropagation();
       setIsAttackPressed(false);
       // NOTE: change to other action if needed
-      setPlayerAction('punch', false);
+      setPlayerAction('shoot', false);
     },
     [disabled, setPlayerAction],
   );

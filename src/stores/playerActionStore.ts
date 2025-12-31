@@ -3,6 +3,8 @@ interface PlayerActionState {
   kick: boolean;
   meleeAttack: boolean;
   cast: boolean;
+  shoot: boolean;
+  aim: boolean;
 }
 
 interface PlayerActionStore extends PlayerActionState {
@@ -16,6 +18,8 @@ const playerActionStore: PlayerActionStore = {
   kick: false,
   meleeAttack: false,
   cast: false,
+  shoot: false,
+  aim: false,
 
   setPlayerAction: (action: string, pressed: boolean) => {
     (playerActionStore as any)[action] = pressed;
@@ -30,6 +34,8 @@ const playerActionStore: PlayerActionStore = {
     playerActionStore.kick = false;
     playerActionStore.meleeAttack = false;
     playerActionStore.cast = false;
+    playerActionStore.shoot = false;
+    playerActionStore.aim = false;
   },
 };
 

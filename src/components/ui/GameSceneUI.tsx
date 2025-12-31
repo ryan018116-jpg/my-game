@@ -1,6 +1,7 @@
 import { useGameStore } from '../../stores/gameStore';
 import { InputController } from './InputController';
 import LoadingScreen from './LoadingScreen';
+import Crosshair from './Crosshair';
 
 /**
  * Game Scene UI Component
@@ -17,6 +18,9 @@ const GameSceneUI = () => {
     <>
       {/* Input Controller - Global input management (keyboard, touch) */}
       <InputController disableJoystick={false} disableKeyboard={false} disabled={!isMapPhysicsReady} />
+
+      {/* Crosshair Overlay */}
+      <Crosshair />
 
       {/* Loading Game Scene screen overlay */}
       {!isMapPhysicsReady && <LoadingScreen />}
